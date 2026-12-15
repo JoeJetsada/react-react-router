@@ -1,6 +1,21 @@
-function EditProductForm() {
+import { useState, useEffect } from "react"
+import axios from "axios"
+
+function EditProductForm({ productData, onSuccess }){
+  const [product, setProduct] = useState(productData)
+
+  useEffect(() => {
+    setProduct(productData)
+  }, [productData])
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    await axios.put(`http://localhost:4001/products/${productData.id}`, product)
+    onSuccess()
+  }
+
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={handleSubmit}>
       <h1>Edit Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +25,8 @@ function EditProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            value={product?.name}
+onChange={(e) => setProduct({ ...product, name: e.target.value })}
           />
         </label>
       </div>
@@ -22,7 +38,8 @@ function EditProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            value={product?.image}
+            onChange={(e) => setProduct({ ...product, image: e.target.value })}
           />
         </label>
       </div>
@@ -34,7 +51,8 @@ function EditProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            value={product?.price}
+            onChange={(e) => setProduct({ ...product, price: e.target.value })}
           />
         </label>
       </div>
@@ -46,7 +64,8 @@ function EditProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            value={product?.description}
+            onChange={(e) => setProduct({ ...product, description: e.target.value })}
             rows={4}
             cols={30}
           />
