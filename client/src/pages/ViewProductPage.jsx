@@ -10,13 +10,13 @@ function ViewProductPage() {
   const getProduct = async ()=>{
     const result = await axios(`http://localhost:4001/products/${id}`)
     setProduct(result.data.data)
-  }
+  }   
 
   useEffect(() => { getProduct() }, [])
 
   return (
     <div>
-      <h2>{product?.name}</h2>
+      <h2>{product?.name} </h2>
       <div className="view-product-container">
         <img
           src={product?.image}
@@ -27,7 +27,7 @@ function ViewProductPage() {
         <p>{product?.price}</p>
         <p>{product?.description}</p>
       </div>
-      <Link to="/">Back to Home</Link>
+      <Link to="/"> Back to Home</Link>
     </div>
   );
 }
